@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: customer-poc
+
+  datasource:
+    url: jdbc:h2:mem:customerdb
+    username: admin
+    password: customer1234!
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+# ---------------------------------------------------------------------------
+# Union Framework 설정 (union-starter)
+# ---------------------------------------------------------------------------
+union:
+  web:
+    trace-header: X-Trace-Id
+    logging:
+      enabled: true
+      exclude-paths: [/actuator/**, /h2-console/**]
+    response-wrapping:
+      enabled: true
+    cors:
+      enabled: true
+      allowed-origins: ["*"]
+  security:
+    enabled: true
+    jwt:
+      secret: customer-poc-jwt-signing-secret-key-at-least-32-bytes
+      access-token-expiry: 1h
+      refresh-token-expiry: 7d
+    permit-all:
+      - /api/auth/login
+      - /api/auth/refresh
+      - /h2-console/**
+      - /error
+
+# 운영자 계정 (비밀번호는 BCrypt 해시) — admin / admin1234, operator / operator1234
+app:
+  auth:
+    operators:
+      - id: "1"
+        username: admin
+        password-hash: "$2y$10$x90o2O3sC.hIZQU27S073eedReoZTNHgpLr/xBnpkK6zIW2Exc1c."
+        roles: [ADMIN, OPERATOR]
+      - id: "2"
+        username: operator
+        password-hash: "$2y$10$HP6l6dZeUSeO6qw75zQas.Dbt8obmZvgIyHwbGXuPst5E68J4DD8e"
+        roles: [OPERATOR]
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] [%X{traceId:-}] %-5level %logger{36} - %msg%n"
+  level:
+    root: INFO
+    union.request: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
