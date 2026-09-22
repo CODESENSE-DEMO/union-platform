@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: union-sample
+  datasource:
+    url: jdbc:h2:mem:union;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+union:
+  web:
+    trace-header: X-Trace-Id
+    logging:
+      enabled: true
+    response-wrapping:
+      enabled: true
+    cors:
+      allowed-origins: ["*"]
+  security:
+    enabled: true
+    jwt:
+      secret: union-sample-demo-secret-key-must-be-at-least-32-bytes-long
+      access-token-expiry: 1h
+      refresh-token-expiry: 7d
+    permit-all:
+      - /api/auth/**
+      - /h2-console/**
+      - /error
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] [%X{traceId:-}] %-5level %logger{36} - %msg%n"
+  level:
+    union.request: INFO
+    org.hibernate.SQL: DEBUG

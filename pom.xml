@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>io.union</groupId>
+    <artifactId>union-framework</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>Union Framework</name>
+    <description>Spring Boot 기반 사내 표준 애플리케이션 프레임워크 (데모용)</description>
+
+    <modules>
+        <module>union-core</module>
+        <module>union-web</module>
+        <module>union-data</module>
+        <module>union-security</module>
+        <module>union-starter</module>
+        <module>union-sample</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jjwt.version>0.11.5</jjwt.version>
+        <union.version>1.0.0-SNAPSHOT</union.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.union</groupId>
+                <artifactId>union-core</artifactId>
+                <version>${union.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.union</groupId>
+                <artifactId>union-web</artifactId>
+                <version>${union.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.union</groupId>
+                <artifactId>union-data</artifactId>
+                <version>${union.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.union</groupId>
+                <artifactId>union-security</artifactId>
+                <version>${union.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.union</groupId>
+                <artifactId>union-starter</artifactId>
+                <version>${union.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
