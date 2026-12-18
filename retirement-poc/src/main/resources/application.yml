@@ -26,7 +26,7 @@ spring:
     open-in-view: false
 
 server:
-  port: 8080
+  port: 8081
 
 # ---------------------------------------------------------------------------
 # Union Framework 설정 (union-starter)
@@ -57,6 +57,8 @@ union:
       - /css/**
       - /js/**
       - /error
+      # Security 6 는 JSP 로의 FORWARD 도 검사하므로 뷰 경로를 연다 (WEB-INF 는 외부에서 직접 호출 불가)
+      - /WEB-INF/views/**
 
 logging:
   pattern:
