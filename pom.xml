@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 빌드 묶음용 집계 POM. 각 모듈은 자기 parent(spring-boot-starter-parent 3.2.5)를 그대로 쓴다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.unionplace</groupId>
+    <artifactId>union-platform</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>union-framework</module>
+        <module>customer-poc</module>
+        <module>retirement-poc</module>
+    </modules>
+</project>
